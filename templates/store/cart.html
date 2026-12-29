@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shopping Bag &amp; Checkout — Crockery Paradise</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <header class="nav" style="top:0">
+    <a href="{% url 'home' %}" class="logo">Crockery Paradise</a>
+    <nav id="menu">
+      <a href="{% url 'home' %}">Continue Shopping</a>
+      <a href="{% url 'admin_panel' %}">Admin</a>
+    </nav>
+  </header>
+
+  {% if messages %}
+  <div class="flash-wrap" style="margin-top:86px;margin-bottom:-40px">
+    {% for message in messages %}
+      <div class="flash {% if message.tags %}{{ message.tags }}{% endif %}">{{ message }}</div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <main class="page-wrap">
+    <div class="cart-grid">
+      <section class="cart-box">
+        <h1>Your Shopping Bag ({{ bag_count }})</h1>
+        {% if items %}
+          {% for item in items %}
+          <article class="cart-item-row">
+            <img src="{{ item.image_url }}" alt="{{ item.name }}">
+            <div>
+              <h3>{{ item.name }}</h3>
+              <small style="color:var(--tx2)">{{ item.description }}</small><br>
+              <small style="color:var(--gold2)">₹{{ item.price|floatformat:0 }} each</small>
+              <div class="qty-forms">
+                <form method="post" action="{% url 'update_cart' item.id %}">
+                  {% csrf_token %}<input type="hidden" name="action" value="minus">
+                  <button type="submit" aria-label="Decrease">−</button>
+                </form>
+                <span>{{ item.quantity }}</span>
+                <form method="post" action="{% url 'update_cart' item.id %}">
+                  {% csrf_token %}<input type="hidden" name="action" value="plus">
+                  <button type="submit" aria-label="Increase">+</button>
+                </form>
+              </div>
+            </div>
+            <div style="text-align:right">
+              <strong style="color:var(--gold2)">₹{{ item.amount|floatformat:0 }}</strong>
+              <form method="post" action="{% url 'update_cart' item.id %}" style="margin-top:8px">
+                {% csrf_token %}<input type="hidden" name="action" value="remove">
+                <button class="remove-cart" type="submit">Remove</button>
+              </form>
+            </div>
+          </article>
+          {% endfor %}
+          <div class="cart-total" style="margin-top:18px;font-size:1.2rem">
+            <span>Total Amount</span>
+            <strong style="color:var(--gold2)">₹{{ subtotal|floatformat:0 }}</strong>
+          </div>
+        {% else %}
+          <p class="empty-cart">Your shopping bag is currently empty.</p>
+          <a class="btn" href="{% url 'home' %}#products"><span>Browse Products</span></a>
+        {% endif %}
+      </section>
+
+      <section class="checkout-box">
+        <small class="lbl">Complete Your Order</small>
+        <h2>Delivery &amp; Customer Details</h2>
+        <form method="post" action="{% url 'place_order' %}" class="checkout-form">
+          {% csrf_token %}
+          <div class="form-row">
+            <label>First Name<input type="text" name="first_name" required placeholder="Ananya"></label>
+            <label>Last Name<input type="text" name="last_name" required placeholder="Sharma"></label>
+          </div>
+          <div class="form-row">
+            <label>Phone Number<input type="tel" name="number" required placeholder="9876543210"></label>
+            <label>Gmail<input type="email" name="gmail" required placeholder="ananya@gmail.com"></label>
+          </div>
+          <div class="form-row">
+            <label>Gender
+              <select name="gender" required>
+                <option value="">Select gender</option>
+                <option value="Female">Female</option>
+                <option value="Male">Male</option>
+                <option value="Other">Other</option>
+              </select>
+            </label>
+            <label>Pin Code<input type="text" name="pin_code" required placeholder="110001" maxlength="10"></label>
+          </div>
+          <label>Delivery Address<textarea name="address" rows="3" required placeholder="House/Flat No, Street, City, State"></textarea></label>
+          <button class="btn checkout" type="submit" {% if not items %}disabled{% endif %}><span>Place Order</span></button>
+        </form>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
+

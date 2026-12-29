@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ product.name }} — Crockery Paradise</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <header class="nav" style="top:0">
+    <a href="{% url 'home' %}" class="logo">Crockery Paradise</a>
+    <nav id="menu">
+      <a href="{% url 'home' %}">Store</a>
+      <a href="{% url 'cart' %}">Bag ({{ bag_count }})</a>
+      <a href="{% url 'admin_panel' %}">Admin</a>
+    </nav>
+  </header>
+
+  {% if messages %}
+  <div class="flash-wrap" style="margin-top:86px;margin-bottom:-40px">
+    {% for message in messages %}
+      <div class="flash {% if message.tags %}{{ message.tags }}{% endif %}">{{ message }}</div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <main class="page-wrap">
+    <div class="detail-grid">
+      <img src="{{ product.image_url }}" alt="{{ product.name }}">
+      <div class="detail-info">
+        <small class="lbl">{{ product.category }}</small>
+        <h1>{{ product.name }}</h1>
+        <div class="price" style="font-size:1.5rem">₹{{ product.price|floatformat:0 }}</div>
+        <p style="color:var(--tx2);margin-bottom:24px">{{ product.description }}</p>
+        <div class="btns">
+          <form method="post" action="{% url 'add_to_cart' product.id %}">
+            {% csrf_token %}
+            <button class="btn" type="submit"><span>Add to Bag</span></button>
+          </form>
+          <form method="post" action="{% url 'toggle_wishlist' product.id %}">
+            {% csrf_token %}
+            <button class="btn ghost" type="submit"><span>{% if in_wishlist %}Saved in Wishlist ♥{% else %}Save to Wishlist ♡{% endif %}</span></button>
+          </form>
+          <a class="btn ghost" href="{% url 'home' %}#products"><span>Back to Products</span></a>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
+

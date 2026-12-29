@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crockery Paradise — The Art of Elevated Dining</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23080808'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='32' fill='%23c6a15b'%3ECP%3C/text%3E%3C/svg%3E">
+  <meta name="description" content="Crockery Paradise luxury designer crockery, kitchenware, cutlery and serveware.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <div class="intro-splash" aria-hidden="true">
+    <div class="intro-brand">Crockery Paradise</div>
+    <span class="intro-line"></span>
+    <small class="intro-sub">The Art of Elevated Dining</small>
+  </div>
+  <div class="announce">An expression of timeless luxury — discover the Crockery Paradise collection</div>
+  <header class="nav" id="nav">
+    <a href="{% url 'home' %}" class="logo">Crockery Paradise</a>
+    <input type="checkbox" id="menuToggle" aria-label="Toggle navigation">
+    <nav id="menu" aria-label="Main navigation">
+      <a class="nav-link active" href="#home">Home</a>
+      <a class="nav-link" href="#collections">Collections</a>
+      <a class="nav-link" href="#products">Products</a>
+      <a class="nav-link" href="#story">Our Story</a>
+      <a class="nav-link" href="#journal">Journal</a>
+      <a class="nav-link" href="#contact">Contact</a>
+      <a class="nav-link" href="{% url 'admin_panel' %}">Admin</a>
+    </nav>
+    <div class="icons">
+      <a href="#products" aria-label="Search products" title="Search products">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.2 4.2"/></svg>
+      </a>
+      <a href="#products" aria-label="Wishlist" title="Wishlist">♡<span class="count">{{ wish_count }}</span></a>
+      <a href="{% url 'cart' %}" aria-label="Open shopping bag" title="Shopping Bag">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 9V6a3 3 0 016 0v3"/></svg>
+        <span class="count">{{ bag_count }}</span>
+      </a>
+      <label for="menuToggle" id="burger" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+      </label>
+    </div>
+  </header>
+
+  {% if messages %}
+  <div class="flash-wrap">
+    {% for message in messages %}
+      <div class="flash {% if message.tags %}{{ message.tags }}{% endif %}">{{ message }}</div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <main>
+    <section class="hero" id="home" aria-labelledby="heroTitle">
+      <div class="hero-media">
+        <div class="hero-slides">
+          <img class="hero-slide" src="/static/assets/products/crimson-heritage-teapot.jpg" alt="Crimson Heritage Teapot">
+          <img class="hero-slide" src="/static/assets/products/cobalt-floral-dispenser.jpg" alt="Cobalt Floral Ceramic Dispenser">
+          <img class="hero-slide" src="/static/assets/products/slate-horizon-mug.jpg" alt="Slate Horizon Matte Mug">
+          <img class="hero-slide" src="/static/assets/products/blush-vine-canister.jpg" alt="Blush Vine Storage Canister">
+        </div>
+      </div>
+      <div class="hero-overlay"></div>
+      <div class="hero-in">
+        <h1 id="heroTitle" class="hero-title">
+          <span><span>The Art of</span></span>
+          <span><span>Elevated Living.</span></span>
+        </h1>
+        <p class="hero-copy">Where exceptional craftsmanship meets timeless design. Discover a new expression of luxury for your everyday moments.</p>
+        <div class="btns">
+          <a class="btn" href="#collections"><span>Explore Collection</span></a>
+          <a class="btn ghost" href="#story"><span>Discover Crockery Paradise</span></a>
+        </div>
+      </div>
+      <a href="#intro" class="scroll" aria-label="Scroll to introduction"></a>
+    </section>
+
+    <section class="sec center" id="intro">
+      <div class="narrow">
+        <h2 class="mask-heading">Beyond the Ordinary.</h2>
+        <span class="line in"></span>
+        <p>At Crockery Paradise, we believe the beauty of everyday living lies in the details. Every creation is thoughtfully designed to bring timeless elegance, exceptional quality and refined sophistication into your home.</p>
+      </div>
+    </section>
+
+    <section class="sec alt">
+      <div class="grid4">
+        <article class="val"><i aria-hidden="true">✦</i><h3>Exceptional Craftsmanship</h3><p>Precision and passion in every detail.</p></article>
+        <article class="val"><i aria-hidden="true">◈</i><h3>Timeless Design</h3><p>A perfect balance of beauty and functionality.</p></article>
+        <article class="val"><i aria-hidden="true">❖</i><h3>Premium Quality</h3><p>Carefully selected materials and refined finishes.</p></article>
+        <article class="val"><i aria-hidden="true">✧</i><h3>Refined Living</h3><p>Transforming everyday experiences into special moments.</p></article>
+      </div>
+    </section>
+
+    <section class="sec" id="collections">
+      <div class="head"><h2 class="mask-heading">Explore Our Collections</h2><p>Curated expressions of elegance for the modern home.</p></div>
+      <div class="cols">
+        <a href="/?category=Serveware#products" class="col">
+          <div class="image-reveal"><img src="/static/assets/products/cobalt-floral-dispenser.jpg" alt="Designer Serveware"></div>
+          <div><h3>Designer Serveware</h3><p>Hand-painted ceramic dispensers &amp; jars.</p><span>Explore Collection</span></div>
+        </a>
+        <a href="/?category=Dinnerware#products" class="col">
+          <div class="image-reveal"><img src="https://images.unsplash.com/photo-1576020799627-aeac74d58064?w=900&q=80" alt="Dinner Sets"></div>
+          <div><h3>Dinner Sets</h3><p>Complete crockery sets for beautiful tables.</p><span>Explore Collection</span></div>
+        </a>
+        <a href="/?category=Serveware#products" class="col">
+          <div class="image-reveal"><img src="/static/assets/products/crimson-heritage-teapot.jpg" alt="Artisanal Teapots"></div>
+          <div><h3>Heritage Teapots</h3><p>Elegant teapots and bowls for every course.</p><span>Explore Collection</span></div>
+        </a>
+        <a href="/?category=Cups#products" class="col">
+          <div class="image-reveal"><img src="/static/assets/products/azure-bird-mug.jpg" alt="Cups &amp; Mugs"></div>
+          <div><h3>Cups &amp; Mugs</h3><p>Stylish cups for tea and coffee moments.</p><span>Explore Collection</span></div>
+        </a>
+      </div>
+    </section>
+
+    <section class="sec alt" id="products">
+      <div class="head"><h2 class="mask-heading">The Crockery Paradise Selection</h2><p>Exceptional pieces, selected for extraordinary living.</p></div>
+
+      <form class="inline-search" method="get" action="/#products">
+        {% if active_category %}<input type="hidden" name="category" value="{{ active_category }}">{% endif %}
+        <input type="search" name="q" value="{{ search_query }}" placeholder="Search products or categories" aria-label="Search products">
+        <button type="submit">Search</button>
+      </form>
+
+      <div class="tabs" aria-label="Filter products">
+        {% for cat in categories %}
+          {% if cat == 'All' %}
+            <a href="/#products" class="{% if not active_category %}on{% endif %}">All</a>
+          {% else %}
+            <a href="/?category={{ cat }}{% if search_query %}&q={{ search_query }}{% endif %}#products" class="{% if active_category == cat %}on{% endif %}">{{ cat }}</a>
+          {% endif %}
+        {% endfor %}
+      </div>
+
+      {% if products %}
+      <div class="grid3">
+        {% for p in products %}
+        <article class="card">
+          <div class="pimg">
+            <a href="{% url 'product_detail' p.id %}"><img src="{{ p.image_url }}" alt="{{ p.name }}"></a>
+            {% if p.tag %}<span class="tag">{{ p.tag }}</span>{% endif %}
+            <form method="post" action="{% url 'toggle_wishlist' p.id %}">
+              {% csrf_token %}
+              <button class="heart {% if p.id in wishlist_ids %}on{% endif %}" type="submit" aria-label="Wishlist {{ p.name }}">
+                {% if p.id in wishlist_ids %}♥{% else %}♡{% endif %}
+              </button>
+            </form>
+          </div>
+          <div class="pinfo">
+            <small>{{ p.category }}</small>
+            <h3><a href="{% url 'product_detail' p.id %}">{{ p.name }}</a></h3>
+            <p class="pdesc">{{ p.description }}</p>
+            <div class="price">₹{{ p.price|floatformat:0 }}</div>
+            <div class="card-actions">
+              <form method="post" action="{% url 'add_to_cart' p.id %}">
+                {% csrf_token %}
+                <button class="add" type="submit">Add to Bag</button>
+              </form>
+              <a class="view-link" href="{% url 'product_detail' p.id %}">View</a>
+            </div>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+      {% else %}
+      <p class="none">No products match your search.</p>
+      {% endif %}
+    </section>
+
+    <section class="pin-section" id="story" aria-labelledby="storyTitle">
+      <div class="pin-media image-card">
+        <div class="image-reveal in"><img src="/static/assets/products/cobalt-floral-dispenser.jpg" alt="Handcrafted cobalt floral ceramic dispenser"></div>
+      </div>
+      <div class="pin-content">
+        <div class="pin-sticky">
+          <small class="lbl">The Crockery Paradise Philosophy</small>
+          <h2 id="storyTitle" class="mask-heading">Designed to Make Every Moment Exceptional.</h2>
+          <div class="story-lines">
+            <p class="story-line active">Luxury is not simply what we own.</p>
+            <p class="story-line active">It is how we experience everyday life.</p>
+            <p class="story-line active">Thoughtful design, enduring quality and timeless elegance.</p>
+          </div>
+          <a class="btn" href="#products"><span>Discover Our Story</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="banner" id="journal">
+      <div class="banner-overlay"></div>
+      <div class="banner-copy"><h2 class="mask-heading">Elevate the Everyday.</h2><p>Discover pieces that redefine the art of living.</p><a class="btn" href="#products"><span>Explore the Collection</span></a></div>
+    </section>
+
+    <section class="sec">
+      <div class="head"><h2 class="mask-heading">Why Choose Crockery Paradise</h2></div>
+      <div class="grid4">
+        <article class="val"><i>◇</i><h3>Premium Materials</h3><p>Selected for weight, finish and longevity.</p></article>
+        <article class="val"><i>✎</i><h3>Thoughtful Design</h3><p>Every curve considered, nothing superfluous.</p></article>
+        <article class="val"><i>⚿</i><h3>Secure Shopping</h3><p>A calm, careful checkout experience.</p></article>
+        <article class="val"><i>☏</i><h3>Dedicated Support</h3><p>Real people, ready to help.</p></article>
+      </div>
+    </section>
+
+    <section class="sec alt center news">
+      <div class="narrow">
+        <h2 class="mask-heading">Stay Inspired.</h2>
+        <p>Be the first to discover new collections, exclusive releases and the world of Crockery Paradise.</p>
+        <form method="post" action="{% url 'subscribe' %}">
+          {% csrf_token %}
+          <input id="email" name="email" type="email" placeholder="Your email address" aria-label="Email address" required>
+          <button class="btn" type="submit"><span>Subscribe</span></button>
+        </form>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="head"><h2 class="mask-heading">Follow the World of Crockery Paradise</h2></div>
+      <div class="gal">
+        {% for src in gallery_images %}
+        <div><div class="image-reveal"><img src="{{ src }}" alt="Crockery Paradise product"></div></div>
+        {% endfor %}
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <div class="fgrid">
+      <div><a href="{% url 'home' %}" class="logo">Crockery Paradise</a><p>An expression of timeless luxury, crafted for elevated everyday living.</p></div>
+      <div><h4>Quick Links</h4><a href="#home">Home</a><a href="#collections">Collections</a><a href="#products">Products</a><a href="#story">Our Story</a><a href="{% url 'admin_panel' %}">Admin Portal</a></div>
+      <div><h4>Shopping</h4><a href="{% url 'cart' %}">Shopping Bag ({{ bag_count }})</a><a href="#products">All Products</a></div>
+      <div><h4>Contact</h4><a href="mailto:support@crockeryparadise.com">support@crockeryparadise.com</a></div>
+    </div>
+    <div class="copy">© 2026 Crockery Paradise. Powered by Django.</div>
+  </footer>
+</body>
+</html>
+
