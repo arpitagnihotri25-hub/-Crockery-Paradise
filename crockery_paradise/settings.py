@@ -64,7 +64,7 @@ else:
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.sqlite3",
-        "NAME": BASE_DIR / "database" / "crockery_paradise.db",
+        "NAME": DATABASE_NAME,
     }
 }
 

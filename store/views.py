@@ -23,7 +23,8 @@ def _cart_count(session_id: str) -> int:
 
 
 def home(request):
-    ensure_seed_data()
+    # ensure_seed_data()
+    session_id = _get_session_id(request)
     session_id = _get_session_id(request)
     category = request.GET.get("category", "").strip()
     query = request.GET.get("q", "").strip()
