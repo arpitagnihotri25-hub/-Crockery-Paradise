@@ -1,3 +1,5 @@
+import os
+
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -47,12 +49,25 @@ TEMPLATES = [
 
 WSGI_APPLICATION = "crockery_paradise.wsgi.application"
 
+# DATABASES = {
+#     "default": {
+#         "ENGINE": "django.db.backends.sqlite3",
+#         "NAME": BASE_DIR / "database" / "crockery_paradise.db",
+#     }
+# }
+
+if os.environ.get("VERCEL"):
+    DATABASE_NAME = "/tmp/crockery_paradise.db"
+else:
+    DATABASE_NAME = BASE_DIR / "database" / "crockery_paradise.db"
+
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.sqlite3",
         "NAME": BASE_DIR / "database" / "crockery_paradise.db",
     }
 }
+
 
 AUTH_PASSWORD_VALIDATORS = []
 
@@ -66,4 +81,3 @@ STATIC_ROOT = BASE_DIR / "staticfiles"
 STATICFILES_DIRS = [BASE_DIR / "static"]
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
-
