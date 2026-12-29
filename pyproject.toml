@@ -1,2 +1,12 @@
+[project]
+name = "crockery-paradise"
+version = "1.0.0"
+requires-python = ">=3.12"
+dependencies = [
+    "Django==6.0.5",
+    "gunicorn==26.2.0",
+    "whitenoise==6.12.0"
+]
+
 [tool.vercel]
 entrypoint = "crockery_paradise.wsgi:application"
