@@ -1,0 +1,2 @@
+﻿[tool.vercel]
+entrypoint = "crockery_paradise.wsgi:application"
